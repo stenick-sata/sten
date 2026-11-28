@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYSTEM OVERRIDE</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: monospace;
+      color: #00ff00;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    .centro {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 10vh;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 20px;
+      border: 2px solid #00ff00;
+      width: 80%;
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h1 {
+      font-size: 26px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      animation: parpadeo 0.8s infinite;
+    }
+    h2 {
+      font-size: 20px;
+      color: #ff2a2a;
+      letter-spacing: 2px;
+      margin-top: 0;
+    }
+    @keyframes parpadeo {
+      50% { opacity: 0.2; }
+    }
+    img {
+      width: 100%;
+      max-width: 280px;
+      margin-top: 10px;
+      border: 2px solid #00ff00;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="centro">
+    <h1>HACKING IN PROGRESS...</h1>
+    <h2>ROBANDO DATOS...</h2>
+    <img src="https://giphy.com" alt="Hacker">
+  </div>
+
+  <script>
+    const c = document.getElementById("matrix");
+    const ctx = c.getContext("2d");
+    c.height = window.innerHeight;
+    c.width = window.innerWidth;
+    const letras = "010101ACCESS_DENIED_ROOT_SYSTEM_OVERRIDE_011010";
+    const fontSize = 14;
+    const columns = c.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#0F0";
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        const text = letras[Math.floor(Math.random() * letras.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > c.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 35);
+  </script>
+</body>
+</html>
